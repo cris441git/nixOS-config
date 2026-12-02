@@ -1,10 +1,11 @@
 {
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
   inputs.mocktail.url = "github:komaruworld/mocktail";
-  inputs.open-historia.url = "github:Open-Historia/open-historia";
-  inputs.artcraft.url = "github:Hy4ri/artcraft-flake";
+  inputs.mime.url = "git+https://code.vexcited.com/mime/mime.git";
+  inputs.waydroid-nvidia-nix.url = "github:yigexuanmu/waydroid-nvidia-nix";
 
-  outputs = { self, nixpkgs, mocktail, open-historia, ... }@inputs: {
+
+  outputs = { self, nixpkgs, mocktail, mime, waydroid-nvidia-nix, ... }@inputs: {
     nixosConfigurations = {
       nixos = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -12,7 +13,8 @@
         modules = [
            ./configuration.nix
            ./imports/packages.nix
-           ./imports/custom-pkgs.nix
+           mime.nixosModules.default
+        { programs.mime.enable = true; }
         ];
       };
     };

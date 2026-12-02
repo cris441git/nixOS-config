@@ -1,9 +1,4 @@
-{ config, pkgs, inputs, ...}:
-
- ## EXTRA PACKAGES
- let
-  artcraft = inputs.artcraft.packages.${pkgs.stdenv.hostPlatform.system};
- in
+{ config, pkgs, inputs, lib, ...}:
 
 {
  ## ENABLE PROGRAMS
@@ -23,26 +18,23 @@
  ## SYSTEM PACKAGES
  environment.systemPackages = [
    pkgs.fastfetch
-   pkgs.unrar
-   pkgs.htop
+   pkgs.btop
    pkgs.ncdu
-   pkgs.ghc
-   pkgs.rustup
-   pkgs.gcc
    pkgs.pkg-config
    pkgs.python3
-   pkgs.zenity
    pkgs.wineWow64Packages.stable
    pkgs.winetricks
-   pkgs.opencode-desktop
-   pkgs.icoutils
+   pkgs.wl-clipboard
+   pkgs.unrar
    pkgs.p7zip
-   artcraft.default
-   pkgs.cabextract
    pkgs.kdePackages.kde-cli-tools
+   pkgs.kdePackages.kdialog
    pkgs.git
    pkgs.nil
-   pkgs.ghidra
+   pkgs.klassy
+   pkgs.scrcpy
+   pkgs.waydroid-helper
+   pkgs.lc0
    pkgs.en-croissant
    pkgs.aria2
  ];
@@ -53,21 +45,16 @@
    vesktop
    lutris
    krita
-   obs-studio
    zapzap
    vlc
-   spotdl
-   gajim
-   weechat
    theclicker
-   audacious
+   mpv
    vinegar
-   rpi-imager
    chromium
    vscodium
    gamescope
-   freetube
    sc-controller
+   hydralauncher
    protonplus
    papirus-icon-theme
    inputs.mocktail.packages.${pkgs.system}.default

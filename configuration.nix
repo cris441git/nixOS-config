@@ -6,8 +6,7 @@
       ./hardware-configuration.nix
       ./imports/hardening.nix
       ./imports/packages.nix
-      ./imports/custom-pkgs.nix
-      inputs.open-historia.nixosModules.default
+      ./imports/waydroid-nvidia.nix
     ];
 
   ## NIX OPTIONS
@@ -76,6 +75,28 @@
   };
 
   ## SERVICES AND SYSTEM CONFIGURATION
+  services.pipewire.extraConfig.pipewire."91-phone-mic" = {
+  "context.modules" = [
+    {
+      name = "libpipewire-module-loopback";
+      args = {
+        "node.description" = "Phone Microphone";
+        "capture.props" = {
+          "node.name" = "Phone-Mic-Input";
+          "media.class" = "Audio/Sink";
+          "audio.position" = [ "FL" "FR" ];
+        };
+        "playback.props" = {
+          "node.name" = "Phone-Mic-Source";
+          "media.class" = "Audio/Source";
+          "audio.position" = [ "FL" "FR" ];
+        };
+      };
+    }
+  ];
+};
+
+
   services.xserver.enable = false;
 
   services.displayManager.sddm.enable = true;
@@ -100,28 +121,10 @@
     pulse.enable = true;
   };
   
-  services.weechat = {
+  security.polkit = {
     enable = true;
+    enablePkexecWrapper = true;
   };
-
-  programs.screen.screenrc = ''
-    multiuser on
-    acladd cris441 
-    term screen-256color
-  '';
-
-  services.ollama = {
-  enable = true;
-  package = pkgs.ollama-cuda;
-  host = "127.0.0.1";
-  port = 11434;
-  environmentVariables = {
-    OLLAMA_ORIGINS = "http://localhost:3000,http://127.0.0.1:3000";
-    OLLAMA_CONTEXT_LENGTH = "131072";
-  };
- };
-
- services.open-historia.enable = true;
 
   ## USER ACCOUNTS
   users.users."cris441" = {
